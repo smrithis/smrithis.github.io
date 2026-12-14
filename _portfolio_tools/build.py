@@ -3,8 +3,8 @@ from pathlib import Path
 from html import escape
 import json
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'portfolio'
-URL='https://smrithis.github.io/portfolio/'
+OUT=ROOT
+URL='https://smrithis.github.io/'
 NAME='Smrithi Siddagangaiah'
 EMAIL='ssiddaga@andrew.cmu.edu'
 SOCIAL=[('GitHub','https://github.com/smrithis'),('LinkedIn','https://www.linkedin.com/in/smrithi-siddagangaiah/'),('Google Scholar','https://scholar.google.com/citations?user=MBnOhFsAAAAJ&hl=en'),('Email','mailto:'+EMAIL)]
@@ -25,7 +25,7 @@ def page(file,title,description,body,cls=''):
 <link rel="stylesheet" href="style.css"><script src="site.js"></script><script type="application/ld+json">{json.dumps(schema)}</script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="container"><nav aria-label="Main navigation"><a class="brand" href="index.html">Smrithi S<span>.</span></a><div class="nav-links"><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a><a href="index.html#publications">Publications</a><a href="resume.html"{current}>Résumé</a><button class="theme-toggle" data-theme-toggle hidden>Dark mode</button></div></nav></div></header>
 <main id="main" class="container {cls}">{body}</main>
-<footer class="site-footer"><div class="container footer-content"><span>{NAME} · Pittsburgh, Pennsylvania</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="../">Original website</a></span></div></footer></body></html>'''
+<footer class="site-footer"><div class="container footer-content"><span>{NAME} · Pittsburgh, Pennsylvania</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="legacy/">Original website</a></span></div></footer></body></html>'''
     (OUT/file).write_text(text)
 
 EXPERIENCE=[
@@ -50,7 +50,7 @@ PROJECTS=[
 ]
 
 rows=''.join(f'''<article class="project-row"><div>{p['thumb']}</div><div><p class="meta">{p['org']} · {p['date']}</p><h3><a href="{p['file']}">{p['title']}</a></h3><p>{p['summary']}</p><p class="tagline">{p['focus']}</p><a class="read-link" href="{p['file']}">Explore project</a></div></article>''' for p in PROJECTS)
-home=f'''<section class="hero" id="about" aria-label="About me"><div><p class="eyebrow">Robotics & control · Carnegie Mellon University</p><h1>Smrithi<br>Siddagangaiah</h1><p class="lead">I develop robotic systems that perceive, plan, and act in dynamic environments.</p><p class="bio">I am a research-track M.S. student in Mechanical Engineering at Carnegie Mellon University, focusing on robotics and control. My work spans motion planning, computer vision, and robotic manipulation—from flight-qualified software at ISRO to projectile interception at CMU.</p><a class="action primary" href="#research">Explore research</a><a class="action" href="resume.html">View résumé</a>{social()}</div><figure><img class="portrait" src="../assets/img/logo.png" width="1367" height="1824" alt="Smrithi Siddagangaiah outdoors in the snow"><figcaption class="portrait-caption">M.S. Mechanical Engineering, Research<br>Carnegie Mellon University · Class of 2027</figcaption></figure></section>
+home=f'''<section class="hero" id="about" aria-label="About me"><div><p class="eyebrow">Robotics & control · Carnegie Mellon University</p><h1>Smrithi<br>Siddagangaiah</h1><p class="lead">I develop robotic systems that perceive, plan, and act in dynamic environments.</p><p class="bio">I am a research-track M.S. student in Mechanical Engineering at Carnegie Mellon University, focusing on robotics and control. My work spans motion planning, computer vision, and robotic manipulation—from flight-qualified software at ISRO to projectile interception at CMU.</p><a class="action primary" href="#research">Explore research</a><a class="action" href="resume.html">View résumé</a>{social()}</div><figure><img class="portrait" src="assets/img/logo.png" width="1367" height="1824" alt="Smrithi Siddagangaiah outdoors in the snow"><figcaption class="portrait-caption">M.S. Mechanical Engineering, Research<br>Carnegie Mellon University · Class of 2027</figcaption></figure></section>
 <div class="focus"><h2>Research interests</h2><p>Motion planning under uncertainty; perception for manipulation; visual servoing and control; autonomous systems for space and planetary exploration.</p></div>
 <section id="research" class="section"><div class="section-heading"><h2>Selected research</h2><p>Space, dynamic manipulation, and assistive robotics</p></div>{rows}</section>
 <section id="experience" class="section"><div class="section-heading"><h2>Research & work experience</h2><a href="resume.html">Full résumé</a></div>{experience()}<h3>Additional research</h3><p>Developing perception algorithms to detect lunar craters for the MoonRanger mission through CMU’s Space Robotics Development course (January 2026–present).</p></section>
